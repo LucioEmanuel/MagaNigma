@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>...</title>
+</head>
+<style>
+    /* Muda a cor do fundo */
+    body {
+        background-color: black;
+    }
+    /* Deixa a div no meio */
+    div {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+</style>
+<body>
+        <div>
+            <!-- Cria Formulario -->
+            <form id="form" method="post" action="c3nt3s1m0s.html">
+                <table>
+                    <tr>
+                        <td>
+                            <!-- O que aparece no meio da tela -->
+                            <p style="color:white;"> A . SEMENTE . DIZ </p>
+                            <input type="text" name="resposta" id="resposta"> <br>
+                            <p id="erro" style="color:red;"></p>
+                            <input type="submit" value="Enviar">
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+
+        <script>
+            // Cria constantes
+            const form = document.getElementById('form');
+            const respostaInput = document.getElementById('resposta');
+            const msgErro = document.getElementById('erro');
+
+            form.addEventListener('submit', function(event) { // Adiciona um evento para quando o usuario clicar no botão
+                const resposta = respostaInput.value.trim().toLowerCase(); // Pega a resposta e mete tudo da resposta em minusculo
+                if (resposta !== "2151901553968352745" && resposta !== "8091867987493326313") { // Ve se ele não digitou nenhuma das respostas certas
+                    event.preventDefault(); // Cancela o envio do submit para outra página
+                    msgErro.textContent = "Resposta incorreta. Tente novamente!"; // Manda um aviso
+                } else { // Se foi uma resposta certa acontece isso
+                    msgErro.textContent = ""; // Não faz nada e o envio do submit acontece normalmente
+                }
+            });
+        </script>
+</body>
+</html>

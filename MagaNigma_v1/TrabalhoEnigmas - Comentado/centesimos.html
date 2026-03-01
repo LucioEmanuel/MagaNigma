@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>...</title>
+</head>
+<style>
+    /* Muda a cor do fundo */
+    body {
+        background-color: black;
+    }
+    /* Deixa a div no meio */
+    div {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+</style>
+<body>
+    <script>
+        // Cria uma caixa de diálogo para o usuário responder
+        let resposta = prompt('Quanto é "1" + "1" ?');
+        if (resposta != "11") { // Verifica se a resposta é diferente de "11"
+        alert("Errado! Tente novamente!"); // Manda um aviso
+        } else {
+            alert("Retorne, e ofereça carne para a casa."); // Se a resposta estiver certa, manda esse aviso
+        }
+    </script>
+</body>
+</html>

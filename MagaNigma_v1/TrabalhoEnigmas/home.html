@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>...</title>
+</head>
+<style>
+    body {
+        background-color: black;
+    }
+    h4 {
+        color: rgb(3, 3, 3);
+    }
+    div {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+</style>
+<body>
+    <img src="eng.png">
+        <div>
+            <form id="form" method="post" action="menu_de_cubos.html">
+                <table>
+                    <tr>
+                        <td>
+                            <p style="color:white;"> Nem sempre a resposta esta próxima. </p>
+                            <input type="text" name="resposta" id="resposta"> <br>
+                            <p id="erro" style="color:red;"></p>
+                            <input type="submit" value="Enviar">
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+
+        <script>
+            const form = document.getElementById('form');
+            const respostaInput = document.getElementById('resposta');
+            const msgErro = document.getElementById('erro');
+
+            form.addEventListener('submit', function(event) {
+                const resposta = respostaInput.value.trim().toLowerCase();
+                if (resposta == "carne") {
+                    event.preventDefault();
+                    window.location.href = 'finaliza.html';
+                } else {
+                    if (resposta !== "minoxidil") {
+                    event.preventDefault();
+                    msgErro.textContent = "Resposta incorreta. Tente novamente!";
+                    } else {
+                    msgErro.textContent = "";
+                    }
+                }
+
+            });
+        </script>
+</body>
+</html>

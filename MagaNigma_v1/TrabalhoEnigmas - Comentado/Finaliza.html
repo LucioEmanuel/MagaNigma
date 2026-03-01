@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eba (exclamação)</title>
+  <style>
+
+    /* Estilo do body e do html e tbm centraliza eles (importante) */
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* Estilo para o vídeo ficar na direita */
+    .video_direita {
+      position: fixed;
+      top: 0;
+      right: 0;
+      min-width: 50%;
+      min-height: 100%;
+      object-fit: cover;
+      z-index: -1; /* Fica por trás do resto */
+    }
+
+    /* Estilo para o vídeo ficar na esquerda */
+    .video_esquerda {
+      position: fixed;
+      top: 0;
+      left: 0;
+      min-width: 50%;
+      min-height: 100%;
+      object-fit: cover;
+      z-index: -1; /* Fica por trás do resto */
+    }
+
+    /* Conteúdo por cima do vídeo */
+    .conteudo {
+      position: relative;
+      z-index: 1;
+      color: white;
+      text-align: center;
+      padding-top: 20%;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Mete umas corzinhas no texto do p e h1 */
+    p, h1 {
+      animation-name: colorido;
+      animation-duration: 0.2s;
+      animation-iteration-count: infinite;
+      animation-timing-function: linear;
+      font-size: 50px;
+      color: white;
+      text-shadow:
+        -1px -1px 0 black,
+        -1px  1px 0 black,
+    }
+
+    /* Define as corzinhas */
+    @keyframes colorido {
+      0%   { color: red; }
+      25%  { color: yellow; }
+      50%  { color: green; }
+      75%  { color: blue; }
+      100% { color: red; }
+    }
+
+    /* Cria a animação de girar */
+    @keyframes gira {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Fala pra girar */
+    .girando {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      animation: gira 3.5s linear infinite;
+    }
+
+    /* Onde vão ficar (e girar) */
+    .giro1 { top: 10%; left: 20%; }
+    .giro2 { top: 30%; right: 10%; }
+    .giro3 { bottom: 20%; left: 15%; }
+
+
+  </style>
+</head>
+<body>
+
+    <!-- Imagens -->
+    <img src="Carecagens2.png" class="girando giro1" />
+    <img src="Carecagens3.png" class="girando giro2" />
+    <img src="Carecagens7.gif" class="girando giro3" />
+
+  <!-- Vídeo da direita -->
+  <video class="video_esquerda" autoplay muted loop>
+    <source src="kaique.mp4" type="video/mp4">
+  </video>
+
+  <!-- Vídeo da esquerda -->
+  <video class="video_direita" autoplay muted loop>
+    <source src="kaique.mp4" type="video/mp4">
+  </video>
+
+  <!-- Conteúdo de cima do vídeo -->
+  <div class="conteudo">
+    <h1>Parabéns!!!</h1>
+    <p>Você conseguiu!</p>
+  </div>
+
+</body>
+</html>

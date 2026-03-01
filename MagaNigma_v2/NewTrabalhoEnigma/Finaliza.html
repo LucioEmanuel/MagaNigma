@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parabéns!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Pixelify Sans", monospace;
+}
+
+video.bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -10;
+}
+
+div.conteudo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    padding: 20px 40px;
+    border: 2px solid #00FF00;
+    box-shadow: inset 0 0 10px #00FF00;
+    background-color: rgba(0, 20, 0, 0.8);
+    border-radius: 5px;
+    z-index: 2;
+}
+
+p, h1 {
+    font-family: "Pixelify Sans", monospace;
+    text-shadow: 0 0 10px #00FF00;
+    animation: colorido 3s linear infinite;
+    margin: 0;
+}
+
+@keyframes colorido {
+    0%, 50%, 100% { color: #00FF00; }
+    25%, 75% { color: #00FF88; }
+}
+
+.meu-button {
+    font-family: "Pixelify Sans", monospace;
+    background-color: black;
+    color: #00FF00;
+    border: 1px solid #00FF00;
+    padding: 6px 10px;
+    font-size: 14px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 3;
+}
+
+.meu-button:hover {
+    background-color: #00FF00;
+    color: black;
+    transform: scale(0.95);
+}
+
+.girando {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border: 2px solid #00FF00;
+    box-shadow: 0 0 10px #00FF00;
+    animation: gira 3.5s linear infinite;
+    z-index: 1;
+}
+
+@keyframes gira {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.giro1 { top: 10%; left: 20%; }
+.giro2 { top: 30%; right: 10%; }
+.giro3 { bottom: 20%; left: 15%; }
+
+#runner {
+    position: fixed;
+    bottom: 18px;
+    left: -100px;
+    width: 80px;
+    z-index: 4;
+    image-rendering: pixelated;
+    animation: traverse 6s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes traverse {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(calc(100vw + 160px)); }
+}
+</style>
+</head>
+<body>
+
+<video class="bg" autoplay muted loop>
+    <source src="kaique.mp4" type="video/mp4">
+</video>
+
+<img src="Carecagens2.png" class="girando giro1">
+<img src="Carecagens3.png" class="girando giro2">
+<img src="Carecagens7.gif" class="girando giro3">
+
+<img id="runner" src="Kaiquep1.png" alt="corredor">
+
+<div class="conteudo">
+    <h1>Parabéns!!!</h1>
+    <p id="tempo">Você conseguiu!</p>
+</div>
+
+<button class="meu-button" onclick="alert('Dica: Olhe para o texto verde!')">Dica</button>
+
+<script>
+const start = sessionStorage.getItem('puzzle_start_ts');
+if(start){
+    const durationMs = Date.now() - Number(start);
+    document.getElementById('tempo').textContent = `Você completou o enigma em ${Math.round(durationMs/10)/100} segundos!`;
+    sessionStorage.removeItem('puzzle_start_ts');
+}
+
+(function(){
+    const frames = ['Kaiquep1.png','Kaiquep2.png'];
+    const runner = document.getElementById('runner');
+    let frameIndex = 0;
+    const frameIntervalMs = 150;
+
+    setInterval(() => {
+        frameIndex = (frameIndex + 1) % frames.length;
+        runner.src = frames[frameIndex];
+    }, frameIntervalMs);
+
+    runner.addEventListener('animationiteration', () => {
+        frameIndex = 0;
+        runner.src = frames[0];
+    });
+})();
+</script>
+
+</body>
+</html>

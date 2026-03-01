@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu</title>
+  <style>
+    body {
+        background-color: black;
+        color: #00FF00;
+        font-family: 'Courier New', monospace;
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 4px solid #00FF00;
+        box-shadow:
+        0 0 0px #00FF00,
+        inset 0 0 20px #00FF00;
+        overflow: hidden;
+        box-sizing: border-box;
+    }
+
+    h4 {
+        color: #00FF00;
+        text-shadow: 0 0 5px #00FF00;
+        font-family: "Pixelify Sans", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: weight;
+        font-style: normal;
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        margin: 0;
+    }
+
+    div {
+        text-align: center;
+        padding: 20px;
+        border: 2px solid #00FF00;
+        box-shadow: inset 0 0 10px #00FF00;
+        background-color: rgba(0, 20, 0, 0.8);
+    }
+
+    .meu-submit {
+        background-color: black;
+        color: #00FF00;
+        border: 1px solid #00FF00;
+        padding: 6px 10px;
+        font-size: 14px;
+        cursor: pointer;
+        font-family: 'Courier New', monospace;
+        text-transform: uppercase;
+        transition: all 0.2s ease;
+        font-family: "Pixelify Sans", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: weight;
+        font-style: normal;
+    }
+
+    .meu-submit:hover {
+        background-color: #00FF00;
+        color: black;
+        transform: scale(0.95);
+
+    }
+
+    p {
+        text-shadow: 0 0 5px #00FF00;
+        font-family: "Pixelify Sans", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: weight;
+        font-style: normal;
+    }
+
+    
+
+  </style>
+</head>
+<body>
+  <div>
+    <p>COMEÇE O ENIGMA</p>
+    <form id="form" method="post" action="casa.html">
+      <input type="submit" value="Começar" class="meu-submit">
+    </form>
+  </div>
+
+  <h4>Ajude os Desenvolvedores: 10277316944</h4>
+
+  <script>
+    const form = document.getElementById('form');
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      window.location.href = 'casa.html';
+    });
+  </script>
+</body>
+</html>

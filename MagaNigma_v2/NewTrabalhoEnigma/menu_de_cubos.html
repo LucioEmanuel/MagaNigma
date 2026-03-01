@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>...</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: black;
+            color: #00FF00;
+            font-family: "Pixelify Sans", monospace;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid #00FF00;
+            box-shadow: 0 0 0px #00FF00, inset 0 0 20px #00FF00;
+        }
+
+        div {
+            text-align: center;
+            padding: 20px;
+            border: 2px solid #00FF00;
+            box-shadow: inset 0 0 10px #00FF00;
+            background-color: rgba(0, 20, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        p {
+            color: #FFFFFF;
+            text-shadow: 0 0 5px #00FF00;
+            font-family: "Pixelify Sans", monospace;
+            margin: 5px 0;
+        }
+
+        input[type="text"] {
+            background-color: black;
+            color: #00FF00;
+            border: 1px solid #00FF00;
+            padding: 5px;
+            font-family: "Pixelify Sans", monospace;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .meu-submit {
+            background-color: black; 
+            color: #00FF00;
+            border: 1px solid #00FF00;
+            padding: 6px 10px;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: "Pixelify Sans", monospace;
+            text-transform: uppercase;
+            transition: all 0.2s ease;
+            margin-top: 5px;
+        }
+
+        .meu-submit:hover {
+            background-color: #00FF00;
+            color: black;
+            transform: scale(0.95);
+        }
+
+        .meu-button {
+            background-color: black;
+            color: #00FF00;
+            border: 1px solid #00FF00;
+            padding: 6px 10px;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: "Pixelify Sans", monospace;
+            text-transform: uppercase;
+            transition: all 0.2s ease;
+            position: fixed; 
+            bottom: 20px; 
+            right: 20px;
+        }
+
+        .meu-button:hover {
+            background-color: #00FF00;
+            color: black;
+            transform: scale(0.95); 
+        }
+
+        #erro {
+            color: red;
+            font-family: "Pixelify Sans", monospace;
+            margin-top: 5px;
+            animation: blink 3s linear infinite;
+        }
+
+        @keyframes blink {
+            0%, 66.66% { opacity: 1; }
+            66.67%, 100% { opacity: 0; }
+        }
+
+        img {
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            max-width: 80px;
+        }
+    </style>
+</head>
+
+<body>
+    <button class="meu-button" onclick="Dica()">Dica</button>
+    <img src="eng.png" alt="Enigma Image">
+
+    <div>
+        <form id="form" method="post" action="c3nt3s1m0s.html">
+            <p>A . SEMENTE . DIZ</p>
+            <input type="text" name="resposta" id="resposta" autocomplete="off"><br>
+            <p id="erro"></p>
+            <input type="submit" value="Enviar" class="meu-submit">
+        </form>
+    </div>
+
+    <script>
+        function Dica() {
+            alert("Talvez o nome da página ajude.");
+        }
+
+        const form = document.getElementById('form');
+        const respostaInput = document.getElementById('resposta');
+        const msgErro = document.getElementById('erro');
+
+        form.addEventListener('submit', function(event) {
+            const resposta = respostaInput.value.trim().toLowerCase();
+            if (resposta !== "2151901553968352745" && resposta !== "8091867987493326313") {
+                event.preventDefault();
+                msgErro.textContent = "Resposta incorreta. Tente novamente!";
+            } else {
+                msgErro.textContent = "";
+            }
+        });
+    </script>
+</body>
+</html>
